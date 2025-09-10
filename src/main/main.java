@@ -1,13 +1,17 @@
 package main;
 
+import java.util.Scanner;
+
 
 public class main {
 
     static String[] pakli = new String[22];
+    static Scanner sc =new Scanner(System.in);
     
     public static void main(String[] args) {
         osszeallit();
         kirak();
+        beker();
         
         
     }
@@ -43,6 +47,17 @@ public class main {
             }
             
         }
+    }
+    
+    private static int beker(){
+        boolean jo;
+        int oszlop;
+        do {
+            System.out.println("Melyik oszlop? (1-3");
+            oszlop = sc.nextInt();
+            jo = oszlop >= 1 && oszlop <= 3;
+        } while (!jo);
+        return oszlop;
     }
     
 }
