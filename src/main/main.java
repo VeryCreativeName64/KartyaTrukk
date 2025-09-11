@@ -7,12 +7,9 @@ public class main {
     static Scanner sc =new Scanner(System.in);
     
     public static void main(String[] args) {
-        System.out.println(20-(1-1)*3);
-        System.out.println(20-(2-1)*3);
-        System.out.println(20-(3-1)*3);
         osszeallit();
         kirak();
-        beker();
+        //beker();
          
     }
 
@@ -56,11 +53,23 @@ public class main {
         switch(oszlop){
             case 1:
                 for (int i = 1; i <= 7; i++) {
-                    temp_pakli[i] = pakli[20-(i-1)*3];
+                    temp_pakli[i]    = pakli[20-(i-1)*3];
+                    temp_pakli[i+7]  = pakli[19-(i-1)*3];
+                    temp_pakli[i+14] = pakli[21-(i-1)*3];
                 }
             case 2:
-             
+                for (int i = 1; i <= 7; i++) {
+                    temp_pakli[i]    = pakli[19-(i-1)*3];
+                    temp_pakli[i+7]  = pakli[20-(i-1)*3];
+                    temp_pakli[i+14] = pakli[21-(i-1)*3];
+                }
             case 3:
+                for (int i = 1; i <= 7; i++) {
+                    temp_pakli[i]    = pakli[19-(i-1)*3];
+                    temp_pakli[i+7]  = pakli[21-(i-1)*3];
+                    temp_pakli[i+14] = pakli[20-(i-1)*3];
+                }
         }
+        pakli = temp_pakli;
     }
 }
