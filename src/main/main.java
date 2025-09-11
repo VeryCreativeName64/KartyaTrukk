@@ -9,8 +9,13 @@ public class main {
     public static void main(String[] args) {
         osszeallit();
         kirak();
-        //beker();
-         
+        kever();
+        kirak();
+        kever();
+        kirak();
+        kever();
+        kirak();
+        
     }
 
     private static void osszeallit() {
@@ -40,7 +45,7 @@ public class main {
         boolean jo;
         int oszlop;
         do {
-            System.out.println("Melyik oszlop? (1-3)");
+            System.out.println("\nMelyik oszlop? (1-3)\n");
             oszlop = sc.nextInt();
             jo = oszlop >= 1 && oszlop <= 3;
         } while (!jo);
@@ -50,25 +55,28 @@ public class main {
     private static void kever() {
         String[] temp_pakli = new String[21];
         
-        switch(oszlop){
+        switch(beker()){
             case 1:
                 for (int i = 1; i <= 7; i++) {
-                    temp_pakli[i]    = pakli[20-(i-1)*3];
-                    temp_pakli[i+7]  = pakli[19-(i-1)*3];
-                    temp_pakli[i+14] = pakli[21-(i-1)*3];
+                    temp_pakli[i-1]    = pakli[(20-(i-1)*3)-1];
+                    temp_pakli[i+6]  = pakli[(19-(i-1)*3)-1];
+                    temp_pakli[i+13] = pakli[(21-(i-1)*3)-1];
                 }
+                break;
             case 2:
                 for (int i = 1; i <= 7; i++) {
-                    temp_pakli[i]    = pakli[19-(i-1)*3];
-                    temp_pakli[i+7]  = pakli[20-(i-1)*3];
-                    temp_pakli[i+14] = pakli[21-(i-1)*3];
+                    temp_pakli[i-1]    = pakli[(19-(i-1)*3)-1];
+                    temp_pakli[i+6]  = pakli[(20-(i-1)*3)-1];
+                    temp_pakli[i+13] = pakli[(21-(i-1)*3)-1];
                 }
+                break;
             case 3:
                 for (int i = 1; i <= 7; i++) {
-                    temp_pakli[i]    = pakli[19-(i-1)*3];
-                    temp_pakli[i+7]  = pakli[21-(i-1)*3];
-                    temp_pakli[i+14] = pakli[20-(i-1)*3];
+                    temp_pakli[i-1]    = pakli[(19-(i-1)*3)-1];
+                    temp_pakli[i+6]  = pakli[(21-(i-1)*3)-1];
+                    temp_pakli[i+13] = pakli[(20-(i-1)*3)-1];
                 }
+                break;
         }
         pakli = temp_pakli;
     }
