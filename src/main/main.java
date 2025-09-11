@@ -50,7 +50,7 @@ public class main {
     private static void kever() {
         String[] temp_pakli = new String[21];
         
-        switch(oszlop){
+        switch(beker()){
             case 1:
                 for (int i = 1; i <= 7; i++) {
                     temp_pakli[i]    = pakli[20-(i-1)*3];
